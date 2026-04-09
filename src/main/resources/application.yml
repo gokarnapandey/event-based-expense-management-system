@@ -1,0 +1,69 @@
+#spring:
+#  application:
+#    name: BudgetManagement
+#
+#  datasource:
+#    url: jdbc:h2:mem:testdb
+#    driver-class-name: org.h2.Driver
+#    username: sa
+#    password: ""
+#
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    open-in-view: false
+#
+#  ai:
+#    ollama:
+#      base-url: http://localhost:11434
+#      chat:
+#        options:
+#          model: qwen3:4b
+#      embedding:
+#        options:
+#          model: nomic-embed-text
+#    vectorstore:
+#      pgvector:
+#        initialize-schema: true
+#
+#logging:
+#  level:
+#    org.springframework.ai.chat.client: DEBUG
+
+
+spring:
+  application:
+    name: BudgetManagement
+
+  datasource:
+    url: jdbc:postgresql://localhost:5434/expense_vector_db
+    username: my-user
+    password: password
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen3:4b
+      embedding:
+        options:
+          model: nomic-embed-text
+
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+
+logging:
+  level:
+    org.springframework.ai.chat.client: DEBUG
+    org.springframework.ai.vectorstore: DEBUG
+    org.springframework.jdbc: DEBUG
